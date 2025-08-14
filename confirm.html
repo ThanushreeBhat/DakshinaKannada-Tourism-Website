@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation - Dakshina Kannada Tourism</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+    <div class="floating-elements"></div>
+    
+    <div class="confirmation-container">
+        <div class="success-icon"></div>
+        
+        <h1>Booking Confirmed!</h1>
+        <p class="subtitle">Thank you for choosing Dakshina Kannada Tourism</p>
+        
+        <div id="bookingContent">
+            
+        </div>
+        
+        <div class="action-buttons">
+            <a href="home.html" class="btn btn-secondary">
+                🏠 Back to Home
+            </a>
+        </div>
+    </div>
+
+    <script>
+        
+        function generateBookingId() {
+            return 'DK' + Date.now().toString().slice(-6) + Math.random().toString(36).substr(2, 3).toUpperCase();
+        }
+
+        // Format date for display
+        function formatDate(dateString) {
+            if (!dateString) return '';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-IN', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+
+        // Load and display booking details
+        function loadBookingDetails() {
+            const booking = JSON.parse(localStorage.getItem("lastBooking") || '{}');
+            const contentDiv = document.getElementById('bookingContent');
+            
+            if (Object.keys(booking).length === 0) {
+                contentDiv.innerHTML = `
+                    <div class="no-booking">
+                        <h3>❌ No Booking Found</h3>
+                        <p>We couldn't find your booking details. Please ensure you completed the booking process.</p>
+                        <p style="margin-top: 15px;">
+                            <strong>Need help?</strong> Contact us at +91-824-XXXXXX
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            const bookingId = generateBookingId();
+            const isHotelBooking = booking.booking_type === 'Hotel';
+            
+            let detailsHTML = `
+                <div class="booking-details">
+                    <h3>${isHotelBooking ? '🏨 Hotel Booking Details' : '🎉 Event Registration Details'}</h3>
+                    
+                    <div class="booking-id">
+                        Booking ID: ${bookingId}
+                    </div>
+                    
+                    <div class="detail-row">
+                        <span class="detail-label">Full Name</span>
+                        <span class="detail-value">${booking.customer_name || 'Not provided'}</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <span class="detail-label">Email Address</span>
+                        <span class="detail-value">${booking.customer_email || 'Not provided'}</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <span class="detail-label">Phone Number</span>
+                        <span class="detail-value">${booking.customer_phone || 'Not provided'}</span>
+                    </div>
+            `;
+
+            if (isHotelBooking) {
+                detailsHTML += `
+                    <div class="detail-row">
+                        <span class="detail-label">Booking Type</span>
+                        <span class="detail-value">Hotel Reservation</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <span class="detail-label">Hotel ID</span>
+                        <span class="detail-value">#${booking.reference_id || 'N/A'}</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <span class="detail-label">Check-in Date</span>
+                        <span class="detail-value">${formatDate(booking.booking_date) || 'Not specified'}</span>
+                    </div>
+                `;
+            } else {
+                detailsHTML += `
+                    <div class="detail-row">
+                        <span class="detail-label">Registration Type</span>
+                        <span class="detail-value">Event Registration</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <span class="detail-label">Event ID</span>
+                        <span class="detail-value">#${booking.event_id || 'N/A'}</span>
+                    </div>
+                `;
+            }
+
+            detailsHTML += `
+                    <div class="detail-row">
+                        <span class="detail-label">Confirmation Date</span>
+                        <span class="detail-value">${new Date().toLocaleDateString('en-IN')}</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <span class="detail-label">Status</span>
+                        <span class="detail-value"> Confirmed</span>
+                    </div>
+                </div>
+                
+                <div style="background: #e8f5e8; padding: 20px; border-radius: 10px; margin-top: 20px; border-left: 4px solid #4CAF50;">
+                    <h4 style="color: #2e7d3e; margin-bottom: 10px;">📧 What's Next?</h4>
+                    <p style="color: #2e7d3e; margin-bottom: 8px;">
+                        ${isHotelBooking ? 
+                            '• You will receive a confirmation email with hotel details within 24 hours' : 
+                            '• Event details and participation instructions will be sent to your email'
+                        }
+                    </p>
+                    <p style="color: #2e7d3e; margin-bottom: 8px;">
+                        • Our team will contact you on your registered phone number
+                    </p>
+                    <p style="color: #2e7d3e;">
+                        • Keep this booking confirmation for your records
+                    </p>
+                </div>
+            `;
+
+            contentDiv.innerHTML = detailsHTML;
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadBookingDetails();
+            
+            // Add some interactive effects
+            const detailRows = document.querySelectorAll('.detail-row');
+            detailRows.forEach((row, index) => {
+                row.style.animationDelay = `${0.1 * index}s`;
+            });
+        });
+
+        // Add click effect to buttons
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('btn')) {
+                e.target.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    e.target.style.transform = '';
+                }, 150);
+            }
+        });
+    </script>
+</body>
+</html>

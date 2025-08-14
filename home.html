@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dakshina Kannada - Your Digital Travel Buddy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Dakshina Kannada Tourism</div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" onclick="showPage('destinations')">Destinations</a></li>
+                <li><a href="#" onclick="showPage('hotels')">Hotels & Stays</a></li>
+                <li><a href="#" onclick="showPage('events')">Events & Festivals</a></li>
+                <li><a href="#" onclick="showPage('booking')">Booking</a></li>
+                
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <section class="banner">
+            <div class="banner-content">
+                <h1>Dakshina Kannada</h1>
+                <p>Nature, Culture, and Adventure</p>
+                <a href="#" class="btn" onclick="showPage('destinations')">Explore Destinations</a>
+            </div>
+        </section>
+        
+        <section class="attractions">
+            <div class="container">
+                <h2>Top Attractions</h2>
+                <div id="homeAttractions" class="attraction-grid">
+                    <div class="loading">Loading attractions...</div>
+                </div>
+            </div>
+        </section>
+    
+    <section class="video-stories-section">
+            <div class="container">
+                <div class="video-stories-header">
+                    <h2>Watch More Destination Stories</h2>
+                    <p>Discover the beauty and culture of Dakshina Kannada through immersive video experiences</p>
+                </div>
+                <div id="videoStoriesGrid" class="video-stories-grid">
+    <div class="video-slide">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/1erDcFwAmCE?si=jGg3fp37CImRlcQR" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-slide">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/wZ8IJLxBaEo?si=gALJeQl1O3choJ1X" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-slide">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/owgl6VpJcls?si=l_bGPtNXKg4VNB-W" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-slide">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/D1wJzbCJnBE?si=tfiLMN-aBdF4rUwz" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-slide">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/ohW2fQr6ukw?si=VcSOeVH0_Jn2MTkW" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+</div>
+        </section>
+
+<footer class="footer">
+    <div class="container"><center>
+        <p>&copy; 2025 Dakshina Kannada Tourism. All rights reserved.</p>
+        <p>
+            <a href="#" onclick="showPage('home')">Home</a> | 
+            <a href="#" onclick="showPage('destinations')">Destinations</a> | 
+            <a href="#" onclick="showPage('hotels')">Hotels</a> | 
+            <a href="#" onclick="showPage('events')">Events</a> | 
+            <a href="#" onclick="showPage('booking')">Booking</a>
+        </p>
+        </div></center>
+</footer>
+    </div>
+    
+
+    <!-- Destinations Page -->
+    <div id="destinations" class="page">
+        <div class="container">
+            <h1 style="text-align: center; margin: 2rem 0;">Explore Destinations</h1>
+            
+            <div class="filter-section">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterDestinations('all')">All</button>
+                    <button class="filter-btn" onclick="filterDestinations('Beach')">Beach</button>
+                    <button class="filter-btn" onclick="filterDestinations('Temple')">Temple</button>
+                    <button class="filter-btn" onclick="filterDestinations('Trekking')">Trekking</button>
+                </div>
+            </div>
+            
+            <div id="destinationsList" class="attraction-grid">
+                <div class="loading">Loading destinations...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hotels Page -->
+    <div id="hotels" class="page">
+        <div class="container">
+            <h1 style="text-align: center; margin: 2rem 0;">Hotels & Stays</h1>
+            <div id="hotelsList" class="hotel-grid">
+                <div class="loading">Loading hotels...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Events Page -->
+    <div id="events" class="page">
+        <div class="container">
+            <h1 style="text-align: center; margin: 2rem 0;">Events & Festivals</h1>
+            <div id="eventsList" class="event-grid">
+                <div class="loading">Loading events...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Page -->
+    <div id="booking" class="page">
+        <div class="container">
+            <h1 style="text-align: center; margin: 2rem 0;">Booking & Registration</h1>
+            
+            <div class="form-container">
+                <div class="form-group">
+                    <label for="bookingType">Booking Type:</label>
+                    <select id="bookingType" onchange="toggleBookingForm()">
+                        <option value="">Select booking type</option>
+                        <option value="hotel">Hotel Booking</option>
+                        <option value="event">Event Registration</option>
+                    </select>
+                </div>
+
+                <!-- Hotel Booking Form -->
+                <form id="hotelBookingForm" style="display: none;" onsubmit="submitHotelBooking(event)">
+                    <h3>Hotel Booking</h3>
+                    <div class="form-group">
+                        <label for="hotelSelect">Select Hotel:</label>
+                        <select id="hotelSelect" required>
+                            <option value="">Choose a hotel</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerName">Name:</label>
+                        <input type="text" id="customerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerEmail">Email:</label>
+                        <input type="email" id="customerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone">Phone:</label>
+                        <input type="tel" id="customerPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookingDate">Booking Date:</label>
+                        <input type="date" id="bookingDate" required>
+                    </div>
+                    <button type="submit" class="btn">Book Hotel</button>
+                </form>
+
+                <!-- Event Registration Form -->
+                <form id="eventRegistrationForm" style="display: none;" onsubmit="submitEventRegistration(event)">
+                    <h3>Event Registration</h3>
+                    <div class="form-group">
+                        <label for="eventSelect">Select Event:</label>
+                        <select id="eventSelect" required>
+                            <option value="">Choose an event</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventCustomerName">Name:</label>
+                        <input type="text" id="eventCustomerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventCustomerEmail">Email:</label>
+                        <input type="email" id="eventCustomerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventCustomerPhone">Phone:</label>
+                        <input type="tel" id="eventCustomerPhone" required>
+                    </div>
+                    <button type="submit" class="btn">Register for Event</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="home.js">
+       
+    </script>
+</body>
+</html>
